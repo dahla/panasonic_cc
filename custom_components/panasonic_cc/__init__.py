@@ -113,6 +113,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
             device_coordinator = PanasonicDeviceCoordinator(hass, conf, api, device)
             await device_coordinator.async_config_entry_first_refresh()
             data_coordinators.append(device_coordinator)
+            _LOGGER.info("Set up device: %s has enabled daily energy sensor: %s", device.name, enable_daily_energy_sensor)
             if enable_daily_energy_sensor:
                 energy_coordinators.append(PanasonicDeviceEnergyCoordinator(hass, conf, api, device))
         except Exception as e:

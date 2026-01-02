@@ -195,6 +195,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     energy_coordinators: list[PanasonicDeviceEnergyCoordinator] = hass.data[DOMAIN][ENERGY_COORDINATORS]
     aquarea_coordinators: list[AquareaDeviceCoordinator] = hass.data[DOMAIN][AQUAREA_COORDINATORS]
 
+    _LOGGER.debug("Setting up data sensors for %d coordinators", len(data_coordinators))
     for coordinator in data_coordinators:
         entities.append(PanasonicSensorEntity(coordinator, INSIDE_TEMPERATURE_DESCRIPTION))
         entities.append(PanasonicSensorEntity(coordinator, OUTSIDE_TEMPERATURE_DESCRIPTION))
@@ -207,6 +208,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
                     coordinator,
                     create_zone_temperature_description(zone)))
 
+    _LOGGER.debug("Setting up energy sensors for %d coordinators", len(energy_coordinators))
     for coordinator in energy_coordinators:
         entities.append(PanasonicEnergySensorEntity(coordinator, DAILY_ENERGY_DESCRIPTION))
         entities.append(PanasonicEnergySensorEntity(coordinator, DAILY_COOLING_ENERGY_DESCRIPTION))
