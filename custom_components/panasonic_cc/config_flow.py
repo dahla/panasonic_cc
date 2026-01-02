@@ -169,14 +169,18 @@ class FlowHandler(config_entries.ConfigFlow, domain=PANASONIC_DOMAIN):
         if user_input and not (errors := await self.async_auth(user_input)):
             return self.async_update_reload_and_abort(
                 self._entry,
-                data=user_input,
+                data={**self._entry.data, **user_input},
             )
 
         return self.async_show_form(
             step_id="reconfigure_confirm",
             data_schema=vol.Schema({
-                vol.Required(CONF_USERNAME): str,
+                vol.Required(CONF_USERNAME, default=self._entry.data.get(CONF_USERNAME)): str,
                 vol.Required(CONF_PASSWORD): str,
+                vol.Optional(
+                    CONF_ENABLE_DAILY_ENERGY_SENSOR,
+                    default=self._entry.data.get(CONF_ENABLE_DAILY_ENERGY_SENSOR, DEFAULT_ENABLE_DAILY_ENERGY_SENSOR),
+                ): bool,
                 }),
             errors=errors,
         )

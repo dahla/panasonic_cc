@@ -72,13 +72,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     """Establish connection with Comfort Cloud."""
     
 
-    conf = entry.data
+    conf = {**entry.data, **entry.options}
     if PANASONIC_DEVICES not in hass.data:
         hass.data[PANASONIC_DEVICES] = []
 
     username = conf[CONF_USERNAME]
     password = conf[CONF_PASSWORD]
-    enable_daily_energy_sensor = entry.options.get(CONF_ENABLE_DAILY_ENERGY_SENSOR, DEFAULT_ENABLE_DAILY_ENERGY_SENSOR)
+    enable_daily_energy_sensor = conf.get(CONF_ENABLE_DAILY_ENERGY_SENSOR, DEFAULT_ENABLE_DAILY_ENERGY_SENSOR)
     
     client = async_get_clientsession(hass)
     api = ApiClient(username, password, client)
